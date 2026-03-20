@@ -1,0 +1,261 @@
+:root {
+  --bg-color: #f0f4f8;
+  --text-main: #1a202c;
+  --text-muted: #718096;
+  --accent-cyan: #00d2ff;
+  --accent-purple: #9d50bb;
+  --card-bg: rgba(255, 255, 255, 0.7);
+}
+
+.catalogo-light-container {
+  background-color: var(--bg-color);
+  min-height: 100vh;
+  padding: 5rem 2rem;
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decoración de fondo (Blobs) */
+.blob {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  filter: blur(80px);
+  z-index: 0;
+  opacity: 0.4;
+  border-radius: 50%;
+}
+.blob-1 { top: -100px; right: -100px; background: var(--accent-cyan); }
+.blob-2 { bottom: -100px; left: -100px; background: var(--accent-purple); }
+
+.catalogo-header {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 5rem;
+}
+
+.top-tag {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-purple);
+}
+
+.main-title {
+  font-size: 3.5rem;
+  font-weight: 900;
+  margin: 1rem 0 3rem;
+  color: #2d3748;
+}
+
+.gradient-text {
+  background: linear-gradient(to right, var(--accent-cyan), var(--accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Filtros estilo Píldora */
+.filter-pills {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.pill-btn {
+  background: white;
+  border: none;
+  padding: 0.7rem 1.8rem;
+  border-radius: 50px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.pill-btn:hover, .pill-btn.active {
+  background: var(--text-main);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+}
+
+/* Grid y Tarjetas Soft Glass */
+.cards-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 3rem;
+  max-width: 1300px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.soft-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 24px;
+  overflow: hidden; /* Esto asegura que la imagen no se salga por las esquinas curvas */
+  box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.soft-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+}
+
+/* =========================================
+   ESTILOS DE IMÁGENES ACTUALIZADOS
+   ========================================= */
+
+.card-image {
+  position: relative;
+  width: 100%;
+  height: 240px; /* Un poco más alto para que las portadas luzcan mejor */
+  background: #edf2f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.game-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Recorta la imagen para que encaje perfecto sin deformar */
+  object-position: center top; 
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: block;
+}
+
+.soft-card:hover .game-cover {
+  transform: scale(1.08); /* Efecto zoom al pasar el ratón */
+}
+
+.category-label {
+  position: absolute;
+  top: 1.5rem; 
+  left: 1.5rem;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--text-main);  
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  z-index: 5;
+  backdrop-filter: blur(4px);
+}
+
+.image-placeholder { 
+  font-size: 4rem; 
+  opacity: 0.2; 
+  color: var(--text-muted);
+}
+
+/* =========================================
+   CONTENIDO Y PIE DE TARJETA
+   ========================================= */
+
+.card-content { padding: 2rem; }
+
+.card-content h3 {
+  margin: 0 0 1.5rem;
+  font-size: 1.4rem;
+  color: var(--text-main);
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.price-value { font-size: 1.8rem; font-weight: 900; color: var(--text-main); }
+.price-symbol { color: var(--accent-cyan); font-weight: bold; margin-right: 2px; }
+
+.status-dot {
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.status-dot::before {
+  content: '';
+  width: 8px; height: 8px;
+  border-radius: 50%;
+}
+.available { color: #38a169; }
+.available::before { background: #38a169; }
+.empty { color: #e53e3e; }
+.empty::before { background: #e53e3e; }
+
+.cta-button {
+  width: 100%;
+  padding: 1.2rem;
+  border: none;
+  border-radius: 16px;
+  background: var(--text-main);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover:not(:disabled) {
+  background: var(--accent-cyan);
+  transform: scale(1.02);
+}
+
+.cta-button:disabled {
+  background: #cbd5e0;
+  cursor: not-allowed;
+}
+
+.nav-top {
+  position: relative;
+  z-index: 10;
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 600;
+  padding: 10px 20px;
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.back-icon {
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.back-link:hover {
+  color: var(--text-main);
+  background: white;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.back-link:hover .back-icon {
+  transform: translateX(-4px);
+}

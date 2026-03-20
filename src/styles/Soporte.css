@@ -1,0 +1,275 @@
+/* Variables y reseteo base */
+.soporte-wrapper {
+  --bg-dark: #0d1117;
+  --bg-panel: #161b22;
+  --border-color: #30363d;
+  --text-main: #c9d1d9;
+  --amber-primary: #ffab70;
+  --amber-glow: rgba(255, 171, 112, 0.4);
+  --danger-color: #f85149;
+  
+  background-color: var(--bg-dark);
+  min-height: 100vh;
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fondo sutil */
+.tech-grid-bg.amber-tint {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: linear-gradient(rgba(255, 171, 112, 0.02) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(255, 171, 112, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: 0;
+}
+
+/* Layout del Helpdesk */
+.soporte-layout {
+  display: flex;
+  height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* Sidebar */
+.helpdesk-sidebar {
+  width: 280px;
+  background-color: var(--bg-panel);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.5rem;
+}
+
+.brand-zone {
+  margin-bottom: 3rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1.5rem;
+}
+
+.brand-zone h2 {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 2rem;
+  margin: 0;
+  color: var(--amber-primary);
+  text-shadow: 0 0 10px var(--amber-glow);
+}
+
+.role-tag {
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  color: #8b949e;
+  margin-top: 5px;
+}
+
+.helpdesk-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  flex-grow: 1;
+}
+
+.nav-btn {
+  background: transparent;
+  color: var(--text-main);
+  text-decoration: none;
+  padding: 12px 15px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+}
+
+.nav-btn:hover, .nav-btn.active {
+  background: rgba(255, 171, 112, 0.05);
+  border-color: rgba(255, 171, 112, 0.3);
+  color: var(--amber-primary);
+}
+
+.return-btn {
+  margin-top: auto;
+  border-color: var(--border-color);
+}
+
+.system-status {
+  margin-top: 2rem;
+  padding: 1rem;
+  background: rgba(1, 4, 9, 0.5);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.status-ok { color: #3fb950; font-weight: bold; text-shadow: 0 0 5px rgba(63, 185, 80, 0.5); }
+
+/* Panel Principal */
+.helpdesk-main {
+  flex-grow: 1;
+  padding: 2rem 3rem;
+  overflow-y: auto;
+}
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.main-header h1 {
+  font-size: 1.8rem;
+  color: #fff;
+  margin: 0;
+}
+
+.operator-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-panel);
+  padding: 8px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 50px;
+}
+
+.avatar {
+  background: var(--amber-primary);
+  color: #000;
+  font-weight: bold;
+  padding: 5px 8px;
+  border-radius: 50%;
+  font-size: 0.9rem;
+}
+
+/* Alertas */
+.alert-box {
+  background: rgba(255, 171, 112, 0.1);
+  border: 1px solid var(--amber-primary);
+  color: var(--amber-primary);
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn { from { transform: translateY(-10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* Secciones y Tarjetas (Tickets) */
+.section-title {
+  font-size: 1.1rem;
+  color: #fff;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+  margin-bottom: 1.5rem;
+}
+
+.tickets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.ticket-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border-top: 3px solid transparent;
+}
+
+.ticket-card.critical { border-top-color: var(--danger-color); }
+.ticket-card.warning { border-top-color: #d29922; }
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.ticket-id { color: var(--amber-primary); }
+.ticket-time { color: #8b949e; }
+
+.ticket-card h4 { margin: 0 0 10px 0; color: #fff; }
+.ticket-card p { font-size: 0.9rem; color: #8b949e; line-height: 1.5; margin-bottom: 15px; }
+
+.action-link {
+  background: transparent;
+  border: none;
+  color: var(--amber-primary);
+  cursor: pointer;
+  padding: 0;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* Tabla de Cuentas */
+.table-container {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tech-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tech-table th {
+  background: rgba(1, 4, 9, 0.4);
+  padding: 15px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: #8b949e;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tech-table td {
+  padding: 15px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.95rem;
+}
+
+.tech-table tr:hover { background: rgba(255, 255, 255, 0.02); }
+
+.code-id { font-family: 'Share Tech Mono', monospace; color: #8b949e; }
+.username-cell { font-weight: bold; color: #fff; }
+
+.report-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+.report-badge.safe { background: rgba(63, 185, 80, 0.1); color: #3fb950; }
+.report-badge.danger { background: rgba(248, 81, 73, 0.1); color: #f85149; }
+
+.btn-suspend {
+  background: transparent;
+  border: 1px solid var(--danger-color);
+  color: var(--danger-color);
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.8rem;
+  transition: all 0.3s;
+}
+
+.btn-suspend:hover {
+  background: var(--danger-color);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(248, 81, 73, 0.4);
+}

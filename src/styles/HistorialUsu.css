@@ -1,0 +1,394 @@
+.hist-layout {
+  min-height: 100vh;
+  background-color: #0b0e14;
+  color: #c9d1d9;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-image: radial-gradient(circle at 15% 50%, rgba(0, 243, 255, 0.03), transparent 25%),
+                    radial-gradient(circle at 85% 30%, rgba(188, 19, 254, 0.03), transparent 25%);
+  padding: 2rem 1rem;
+}
+
+.hist-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* HEADER STYLE */
+.hist-header {
+  margin-bottom: 2.5rem;
+}
+
+.hist-header-top {
+  margin-bottom: 2rem;
+}
+
+.hist-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(21, 26, 40, 0.6);
+  border: 1px solid rgba(45, 55, 72, 0.5);
+  color: #a3b1c6;
+  padding: 0.6rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.hist-back-btn:hover {
+  background: #ffffff;
+  color: #000000;
+  transform: translateX(-4px);
+  box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+}
+
+.hist-icon-sm {
+  width: 18px;
+  height: 18px;
+}
+
+.hist-title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #ffffff;
+  margin: 0 0 0.5rem 0;
+  letter-spacing: -1px;
+}
+
+.hist-subtitle {
+  color: #8b949e;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* CONTROLS (Search & Filter) */
+.hist-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  background: rgba(21, 26, 40, 0.4);
+  border: 1px solid rgba(45, 55, 72, 0.3);
+  padding: 1.2rem 1.5rem;
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.hist-search-box {
+  position: relative;
+  flex: 1;
+  min-width: 250px;
+  max-width: 400px;
+}
+
+.hist-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  color: #8b949e;
+}
+
+.hist-search-input {
+  width: 100%;
+  background: rgba(11, 14, 20, 0.6);
+  border: 1px solid rgba(45, 55, 72, 0.5);
+  color: #ffffff;
+  padding: 12px 14px 12px 42px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.hist-search-input:focus {
+  outline: none;
+  border-color: #00f3ff;
+  box-shadow: 0 0 0 3px rgba(0, 243, 255, 0.1);
+}
+
+.hist-filters {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hist-filter-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #a3b1c6;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.hist-filter-pills {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.hist-pill {
+  background: transparent;
+  border: 1px solid rgba(45, 55, 72, 0.5);
+  color: #a3b1c6;
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hist-pill:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+.hist-pill.active {
+  background: #00f3ff;
+  color: #000000;
+  border-color: #00f3ff;
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+}
+
+/* TABLE STYLES */
+.hist-table-container {
+  background: rgba(21, 26, 40, 0.3);
+  border: 1px solid rgba(45, 55, 72, 0.3);
+  border-radius: 12px;
+  overflow-x: auto;
+  backdrop-filter: blur(10px);
+}
+
+.hist-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.hist-table th {
+  padding: 1.2rem 1.5rem;
+  background: rgba(11, 14, 20, 0.5);
+  color: #a3b1c6;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 2px solid rgba(45, 55, 72, 0.5);
+}
+
+.hist-table td {
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid rgba(45, 55, 72, 0.3);
+  color: #c9d1d9;
+  font-size: 0.95rem;
+  vertical-align: middle;
+}
+
+.hist-table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.hist-td-id {
+  font-family: 'Share Tech Mono', monospace;
+  color: #8b949e !important;
+  font-size: 0.9rem !important;
+}
+
+.hist-td-name {
+  font-weight: 600;
+  color: #ffffff !important;
+}
+
+.hist-td-date {
+  color: #8b949e !important;
+  font-size: 0.9rem !important;
+}
+
+/* ROLE BADGES */
+.hist-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.role-admin { background: rgba(188, 19, 254, 0.15); color: #bc13fe; border: 1px solid rgba(188, 19, 254, 0.3); }
+.role-vendedor { background: rgba(0, 243, 255, 0.15); color: #00f3ff; border: 1px solid rgba(0, 243, 255, 0.3); }
+.role-soporte { background: rgba(255, 188, 0, 0.15); color: #ffbc00; border: 1px solid rgba(255, 188, 0, 0.3); }
+.role-cliente { background: rgba(5, 213, 129, 0.15); color: #05d581; border: 1px solid rgba(5, 213, 129, 0.3); }
+.role-default { background: rgba(139, 148, 158, 0.15); color: #8b949e; border: 1px solid rgba(139, 148, 158, 0.3); }
+
+/* STATUS DOT */
+.hist-status-active {
+  color: #05d581;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* LOADING & EMPTY STATES */
+.hist-loading-state, .hist-empty-state {
+  padding: 4rem 2rem;
+  text-align: center;
+  color: #8b949e;
+}
+
+.hist-empty-state p {
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+
+.hist-btn-outline {
+  background: transparent;
+  border: 1px solid #00f3ff;
+  color: #00f3ff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.hist-btn-outline:hover {
+  background: rgba(0, 243, 255, 0.1);
+}
+
+.hist-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(45, 55, 72, 0.5);
+  border-top-color: #00f3ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1.5rem auto;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .hist-controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hist-search-box {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* MODAL DE HISTORIAL*/
+
+.hist-modal-content {
+    background: rgba(11, 14, 20, 0.9); /* Casi oscuro puro pero con ligera transparencia */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    border-radius: 16px;
+    padding: 2.5rem;
+    /* Glow sutil a la caja entera */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 243, 255, 0.05);
+    width: 100%;
+    max-width: 420px; /* Tamaño compacto y elegante */
+    position: relative;
+    animation: modalFadeIn 0.3s ease-out forwards;
+}
+
+/* Título pulido: Glow sutil que no emborrona la letra */
+.hist-modal-content h2 {
+    color: #ffffff;
+    font-size: 1.8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 0.5rem 0;
+    text-shadow: 0 0 8px rgba(0, 243, 255, 0.4); 
+}
+
+.hist-modal-content p {
+    color: #a3b1c6;
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+}
+
+/* Select personalizado */
+.hist-modal-select {
+    width: 100%;
+    background-color: rgba(21, 26, 40, 0.6);
+    border: 1px solid rgba(45, 55, 72, 0.8);
+    color: #ffffff;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    outline: none;
+    appearance: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.hist-modal-select:focus {
+    border-color: #00f3ff;
+    background-color: rgba(21, 26, 40, 0.9);
+    box-shadow: 0 0 12px rgba(0, 243, 255, 0.2);
+}
+
+/* Contenedor de Botones */
+.hist-modal-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+}
+
+/* Botón Cancelar (Borde Neón) */
+.hist-btn-cancel {
+    flex: 1;
+    background: transparent;
+    color: #00f3ff;
+    border: 1px solid #00f3ff;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.hist-btn-cancel:hover {
+    background: rgba(0, 243, 255, 0.1);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+}
+
+/* Botón Guardar (Gradiente) */
+.hist-btn-save {
+    flex: 1;
+    background: linear-gradient(135deg, #00f3ff 0%, #bc13fe 100%);
+    color: #000000;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.hist-btn-save:hover {
+    background: linear-gradient(135deg, #ffffff 0%, #bc13fe 100%);
+    box-shadow: 0 5px 20px rgba(0, 243, 255, 0.4);
+    transform: translateY(-2px);
+}

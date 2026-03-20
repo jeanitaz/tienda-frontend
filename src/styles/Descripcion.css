@@ -1,0 +1,638 @@
+.detalle-wrapper {
+  background-color: #121212;
+  min-height: 100vh;
+  color: #f5f5f5;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.detalle-container {
+  max-width: 1600px; 
+  width: 95%; 
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Navegación y Alertas */
+.detalle-nav { margin-bottom: 1.5rem; }
+
+.btn-back-epic {
+  background: transparent;
+  border: none;
+  color: #a3a3a3;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.2s;
+  padding: 0;
+}
+.btn-back-epic:hover { color: #fff; }
+
+.alerta-mensaje {
+  background: rgba(5, 213, 129, 0.1);
+  border: 1px solid #05d581;
+  color: #05d581;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* =========================================
+   ENCABEZADO Y PESTAÑAS
+========================================= */
+.epic-header-top {
+  margin-bottom: 1.5rem;
+}
+
+.juego-titulo-main {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin: 0 0 1.5rem 0;
+  letter-spacing: -0.5px;
+}
+
+.epic-tabs {
+  display: flex;
+  gap: 2rem;
+  border-bottom: 1px solid #2a2a2e;
+}
+
+.epic-tab {
+  color: #a3a3a3;
+  font-size: 1rem;
+  padding-bottom: 12px;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s;
+}
+
+.epic-tab:hover { color: #fff; }
+
+.epic-tab.active {
+  color: #fff;
+  font-weight: 500;
+}
+
+.epic-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #00a8ff; /* Azul cyan de Epic */
+}
+
+/* =========================================
+   GRID PRINCIPAL
+========================================= */
+.detalle-grid {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr;
+  gap: 3rem;
+  margin-top: 1.5rem;
+}
+
+/* =========================================
+   COLUMNA IZQUIERDA (MULTIMEDIA)
+========================================= */
+.imagen-principal-container {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  background: #1e1e1e;
+  margin-bottom: 1rem;
+}
+
+.imagen-principal {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Carrusel de Miniaturas */
+.carousel-thumbnails {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 3rem;
+}
+
+.thumbnails-track {
+  display: flex;
+  gap: 10px;
+  overflow: hidden;
+  flex: 1;
+}
+
+.thumb {
+  width: calc(20% - 8px);
+  aspect-ratio: 16/9;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.thumb:hover { opacity: 0.8; }
+.thumb.active { opacity: 1; border: 2px solid #fff; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+.carousel-arrow {
+  background: #202024;
+  border: none;
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.carousel-arrow:hover { background: #333; }
+
+/* Secciones Inferiores (Logros, Reseñas) */
+.mt-4 { margin-top: 3rem; }
+.section-title { font-size: 1.2rem; margin-bottom: 1.5rem; border-bottom: 1px solid #2a2a2e; padding-bottom: 10px;}
+
+.logros-grid { display: flex; gap: 1rem; margin-bottom: 1rem;}
+.logro-card { background: #18181c; padding: 1rem; border-radius: 8px; text-align: center; flex: 1; }
+.logro-img { width: 60px; height: 60px; background: #2a2a2e; margin: 0 auto 10px; border-radius: 4px; }
+.logro-card p { font-size: 0.9rem; margin: 0 0 5px 0; font-weight: bold; }
+.logro-card span { font-size: 0.8rem; color: #a3a3a3; }
+.link-epic { color: #00a8ff; text-decoration: none; font-size: 0.9rem; }
+.link-epic:hover { text-decoration: underline; }
+
+.resenas-stats { display: flex; gap: 2rem; }
+.stat-circle { width: 100px; height: 100px; border: 4px solid #2a2a2e; border-top-color: #00a8ff; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.stat-circle h3 { margin: 0; font-size: 1.5rem; }
+.stat-circle p { margin: 0; font-size: 0.7rem; color: #a3a3a3; text-align: center;}
+
+/* =========================================
+   COLUMNA DERECHA (COMPRA)
+========================================= */
+.col-compra {
+  position: sticky;
+  top: 2rem;
+  height: fit-content;
+}
+
+.compra-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-juego-mini {
+  width: 60%;
+  margin: 0 auto 2rem auto;
+  aspect-ratio: 16/9;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.logo-juego-mini img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Caja ESRB */
+.esrb-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+}
+.esrb-icon { background: #fff; color: #000; font-weight: bold; width: 30px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+.esrb-text { display: flex; flex-direction: column; font-size: 0.75rem; color: #a3a3a3; }
+.esrb-text strong { color: #fff; font-size: 0.85rem; }
+
+.badge-juego-base {
+  background: #202024;
+  width: fit-content;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: #d4d4d4;
+  margin-bottom: 1rem;
+}
+
+/* Precios */
+.precio-seccion-epic {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 0.5rem;
+}
+
+.descuento-badge {
+  background: #00a8ff;
+  color: #000;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+.precio-tachado {
+  text-decoration: line-through;
+  color: #a3a3a3;
+  font-size: 1rem;
+}
+
+.precio-final {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.oferta-termina {
+  font-size: 0.8rem;
+  color: #a3a3a3;
+  margin-bottom: 1.5rem;
+}
+
+/* Botones de Acción */
+.botones-accion-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.btn-comprar-epic {
+  flex: 1;
+  padding: 14px;
+  border-radius: 4px;
+  border: none;
+  background-color: #26bbff; /* Cyan brillante */
+  color: #000;
+  font-weight: bold;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: background 0.2s;
+}
+.btn-comprar-epic:hover:not(:disabled) { background-color: #00a8ff; }
+.btn-comprar-epic:disabled { background-color: #2a2a2e; color: #a3a3a3; cursor: not-allowed; }
+
+.btn-icon-cart {
+  width: 50px;
+  border-radius: 4px;
+  border: none;
+  background-color: #202024;
+  color: #fff;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.btn-icon-cart:hover { background-color: #333; }
+
+.btn-secondary-epic {
+  width: 100%;
+  padding: 12px;
+  border-radius: 4px;
+  border: none;
+  background-color: #202024;
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s;
+}
+.btn-secondary-epic:hover { background-color: #333; }
+
+.mt-2 { margin-top: 8px; }
+
+.badge-nuevo {
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 10px;
+  color: #00a8ff;
+}
+
+/* Metadatos */
+.metadatos-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-top: 1px solid #2a2a2e;
+  padding-top: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  align-items: flex-start;
+}
+.meta-label { color: #a3a3a3; width: 40%; }
+.meta-value { color: #fff; width: 60%; text-align: right; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .detalle-grid { grid-template-columns: 1fr; }
+  .col-compra { position: static; margin-top: 2rem; }
+}
+
+/* =========================================
+   NUEVO MODAL DE PAGO (ESTILO FACTURA EPIC)
+========================================= */
+.checkout-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 9999;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.checkout-modal {
+  background: #f5f5f5; /* Fondo gris muy claro */
+  border-radius: 4px;
+  width: 100%;
+  max-width: 420px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  color: #333; /* Texto oscuro */
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  overflow: hidden;
+}
+
+.checkout-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.checkout-header h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.checkout-close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #666;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.checkout-body {
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+/* Info del Producto */
+.checkout-product {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.checkout-img {
+  width: 80px;
+  height: 100px;
+  border-radius: 4px;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.checkout-product-info h3 {
+  margin: 0 0 0.2rem 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.checkout-dev {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.checkout-product-price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Desglose / Factura */
+.checkout-invoice {
+  margin-bottom: 1.5rem;
+}
+
+.invoice-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 0.5rem;
+}
+
+.invoice-divider {
+  border: none;
+  border-top: 1px solid #dcdcdc;
+  margin: 1rem 0;
+}
+
+.total-row {
+  font-weight: 800;
+  color: #111;
+  font-size: 1.1rem;
+}
+
+/* Recompensas */
+.checkout-rewards {
+  background-color: #fce27b; /* Amarillo Epic */
+  border-radius: 4px;
+  padding: 1rem;
+  display: flex;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: #111;
+  margin-bottom: 1.5rem;
+}
+
+.rewards-icon {
+  background: #111;
+  color: #fce27b;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+/* Input Creador */
+.checkout-creator input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d0d0d0;
+  background: transparent;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+  box-sizing: border-box;
+}
+
+/* Checkbox y Disclaimer */
+.checkout-terms {
+  font-size: 0.8rem;
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.terms-label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  cursor: pointer;
+}
+
+.terms-checkbox {
+  margin-top: 2px;
+  width: 16px;
+  height: 16px;
+}
+
+.terms-label a, .help-link a, .checkout-disclaimer a {
+  color: #0074e4;
+  text-decoration: none;
+}
+.terms-label a:hover, .help-link a:hover, .checkout-disclaimer a:hover { text-decoration: underline; }
+
+.help-link { text-align: center; margin: 0; }
+
+.checkout-disclaimer {
+  font-size: 0.75rem;
+  color: #888;
+  line-height: 1.4;
+  border-top: 1px solid #e0e0e0;
+  padding-top: 1.5rem;
+}
+
+/* Footer / Botón */
+.checkout-footer {
+  padding: 1.5rem;
+  background-color: #eaeaea; /* Parte inferior ligeramente más oscura */
+  border-top: 1px solid #dcdcdc;
+}
+
+.btn-realizar-pedido {
+  width: 100%;
+  padding: 16px;
+  border-radius: 4px;
+  border: none;
+  background-color: #0074e4; /* Azul de Epic para confirmar */
+  color: white;
+  font-weight: bold;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-realizar-pedido:hover:not(:disabled) {
+  background-color: #005bb5;
+}
+
+.btn-realizar-pedido:disabled {
+  background-color: #a0a0a0;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   ANIMACIÓN DE COMPRA EXITOSA (CHECKMARK)
+========================================= */
+.checkout-success-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.success-title {
+  margin: 1.5rem 0 0.5rem 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #111;
+}
+
+.success-message {
+  color: #666;
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* Animación SVG */
+.success-animation {
+  width: 80px;
+  height: 80px;
+}
+
+.checkmark {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: block;
+  stroke-width: 4;
+  stroke: #05d581; /* Verde éxito */
+  stroke-miterlimit: 10;
+  box-shadow: inset 0px 0px 0px #05d581;
+  animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+}
+
+.checkmark__circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  stroke-width: 4;
+  stroke-miterlimit: 10;
+  stroke: #05d581;
+  fill: none;
+  animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.checkmark__check {
+  transform-origin: 50% 50%;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+}
+
+@keyframes stroke {
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes scale {
+  0%, 100% { transform: none; }
+  50% { transform: scale3d(1.1, 1.1, 1); }
+}
+
+@keyframes fill {
+  100% { box-shadow: inset 0px 0px 0px 40px #05d581; }
+}

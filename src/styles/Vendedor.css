@@ -1,0 +1,423 @@
+/* Variables base para el módulo de Vendedor */
+.vendor-wrapper {
+  --bg-dark: #0a0e0a;
+  --bg-panel: #111a13;
+  --border-color: #233b29;
+  --text-main: #d1e8d5;
+  --emerald-primary: #05d581;
+  --emerald-glow: rgba(5, 213, 129, 0.4);
+  --warning-color: #ffb86c;
+  --danger-color: #ff5555;
+  
+  background-color: var(--bg-dark);
+  min-height: 100vh;
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Patrón de fondo */
+.tech-grid-bg.emerald-tint {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: linear-gradient(rgba(5, 213, 129, 0.03) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(5, 213, 129, 0.03) 1px, transparent 1px);
+  background-size: 35px 35px;
+  z-index: 0;
+}
+
+/* Estructura Principal */
+.vendor-layout {
+  display: flex;
+  height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* Sidebar */
+.vendor-sidebar {
+  width: 280px;
+  background-color: var(--bg-panel);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.5rem;
+}
+
+.emerald-text {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 2.2rem;
+  margin: 0;
+  color: var(--emerald-primary);
+  text-shadow: 0 0 15px var(--emerald-glow);
+}
+
+.vendor-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  flex-grow: 1;
+  margin-top: 2rem;
+}
+
+.vendor-nav .nav-btn {
+  color: var(--text-main);
+  text-decoration: none;
+  padding: 12px 15px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: all 0.3s;
+}
+
+.vendor-nav .nav-btn:hover, .vendor-nav .nav-btn.active {
+  background: rgba(5, 213, 129, 0.1);
+  border-color: rgba(5, 213, 129, 0.3);
+  color: var(--emerald-primary);
+}
+
+/* Cajas de Estadísticas */
+.vendor-stats {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.stat-box {
+  background: rgba(0,0,0,0.3);
+  border: 1px solid var(--border-color);
+  padding: 15px 10px;
+  border-radius: 8px;
+  text-align: center;
+  flex: 1;
+}
+
+.stat-box.warning .stat-value { color: var(--warning-color); }
+.stat-value { display: block; font-size: 1.5rem; font-weight: bold; font-family: 'Share Tech Mono', monospace; color: var(--emerald-primary); }
+.stat-label { font-size: 0.7rem; color: #8b949e; text-transform: uppercase; }
+
+/* Panel Central */
+.vendor-main {
+  flex-grow: 1;
+  padding: 2rem 3rem;
+  overflow-y: auto;
+}
+
+.main-header h1 { margin: 0; font-size: 1.8rem; color: #fff; }
+
+.operator-profile.emerald-border {
+  border-color: var(--emerald-primary);
+  box-shadow: 0 0 10px rgba(5, 213, 129, 0.1);
+}
+
+/* Alertas */
+.alert-box-success {
+  background: rgba(5, 213, 129, 0.1);
+  border: 1px solid var(--emerald-primary);
+  color: var(--emerald-primary);
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Share Tech Mono', monospace;
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Grid de Formularios */
+.vendor-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+
+@media (max-width: 1024px) {
+  .vendor-grid { grid-template-columns: 1fr; }
+}
+
+.vendor-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  padding: 1.5rem 2rem;
+  border-radius: 8px;
+}
+
+.section-title {
+  color: #fff;
+  font-size: 1.1rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+/* Formularios Vendedor */
+.vendor-form .input-row {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.vendor-form .input-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.2rem;
+}
+
+.vendor-form label {
+  font-size: 0.85rem;
+  color: #8b949e;
+  margin-bottom: 8px;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.vendor-form input, .vendor-form select {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 10px 12px;
+  border-radius: 4px;
+  outline: none;
+  font-family: 'Inter', sans-serif;
+  transition: 0.3s;
+}
+
+.vendor-form input:focus, .vendor-form select:focus {
+  border-color: var(--emerald-primary);
+  box-shadow: 0 0 10px rgba(5, 213, 129, 0.2);
+}
+
+.helper-text { font-size: 0.8rem; color: #8b949e; margin-bottom: 1.5rem; }
+
+/* Botones Vendedor */
+.btn-emerald {
+  background: var(--emerald-primary);
+  color: #000;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-family: 'Share Tech Mono', monospace;
+  cursor: pointer;
+  transition: 0.3s;
+  width: 100%;
+}
+
+.btn-emerald:hover { background: #04b36c; box-shadow: 0 0 15px var(--emerald-glow); }
+
+.btn-emerald-outline {
+  background: transparent;
+  color: var(--emerald-primary);
+  border: 1px solid var(--emerald-primary);
+  padding: 12px 20px;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  width: 100%;
+}
+
+.btn-emerald-outline:hover { background: rgba(5, 213, 129, 0.1); }
+
+/* Tabla de Inventario interactiva */
+.table-container { background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; }
+.tech-table { width: 100%; border-collapse: collapse; text-align: left; }
+.tech-table th { background: rgba(0,0,0,0.4); padding: 12px 15px; color: #8b949e; border-bottom: 1px solid var(--border-color); font-size: 0.85rem; }
+.tech-table td { padding: 12px 15px; border-bottom: 1px solid var(--border-color); }
+.tech-table tr:hover { background: rgba(255, 255, 255, 0.03); }
+
+.code-id { font-family: 'Share Tech Mono', monospace; color: #8b949e; }
+.game-title { font-weight: bold; color: #fff; }
+
+.stock-badge { padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; }
+.in-stock { background: rgba(5, 213, 129, 0.1); color: var(--emerald-primary); }
+.out-of-stock { background: rgba(255, 85, 85, 0.1); color: var(--danger-color); }
+
+.quick-edit-input {
+  width: 80px;
+  background: rgba(0,0,0,0.5);
+  border: 1px solid var(--border-color);
+  color: var(--emerald-primary);
+  padding: 6px;
+  border-radius: 4px;
+  font-family: 'Share Tech Mono', monospace;
+  text-align: right;
+}
+
+.btn-quick-update {
+  background: transparent;
+  border: 1px solid #8b949e;
+  color: #8b949e;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: 0.3s;
+}
+
+.btn-quick-update:hover { border-color: var(--emerald-primary); color: var(--emerald-primary); }
+.mt-4 { margin-top: 2rem; }
+
+/* -----------------------------------------
+   ESTILOS DEL MODAL (NUEVO DISEÑO PREMIUM)
+   ----------------------------------------- */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background-color: rgba(5, 5, 10, 0.85); /* Más oscuro y elegante */
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 550px; /* Un poco más ancho para que respiren los inputs */
+  background: #0d1115;
+  border: 1px solid rgba(5, 213, 129, 0.4); /* Borde esmeralda sutil */
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8), 0 0 40px rgba(5, 213, 129, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  animation: slideDown 0.3s ease-out;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background: linear-gradient(to right, rgba(5, 213, 129, 0.1), transparent);
+  border-bottom: 1px solid rgba(5, 213, 129, 0.2);
+}
+
+.modal-header h3 {
+  color: #fff;
+  font-size: 1.2rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.close-modal-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  color: #a1a1aa;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.close-modal-btn:hover {
+  background: rgba(255, 85, 85, 0.2);
+  color: #ff5555;
+}
+
+.modal-body {
+  padding: 2rem;
+}
+
+/* Ajustes a los inputs dentro del modal para que no se corten */
+.modal-body .vendor-form .input-row {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.modal-body .input-group {
+  flex: 1;
+}
+
+.modal-body label {
+  color: #a1a1aa;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.modal-body input, .modal-body select {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid #233b29;
+  color: #fff;
+  padding: 12px 15px;
+  border-radius: 8px;
+  box-sizing: border-box; /* Crucial para que no se desborden */
+  transition: all 0.3s;
+}
+
+.modal-body input:focus, .modal-body select:focus {
+  border-color: #05d581;
+  background: rgba(5, 213, 129, 0.05);
+  box-shadow: 0 0 0 3px rgba(5, 213, 129, 0.1);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Botones del modal más estilizados */
+.modal-footer button {
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  border-radius: 8px;
+}
+
+/* --- Arreglo para el Select del Modal --- */
+
+.full-width-select {
+    width: 100% !important;
+    min-width: 100% !important;
+    display: block !important;
+    background-color: #0a0e0a !important;
+    color: white !important;
+    padding: 12px !important;
+    border: 1px solid #05d581 !important;
+    border-radius: 8px !important;
+    cursor: pointer;
+}
+
+.modal-body .input-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-form-padding {
+    padding: 10px;
+}
+
+.modal-content select, 
+.input-group select {
+    width: 100% !important;
+    min-width: 100% !important;
+    padding: 10px;
+    background-color: #0a0a0a;
+    color: white;
+    border: 1px solid #00c897;
+    border-radius: 5px;
+    box-sizing: border-box; /* Esto evita que se salga del borde */
+}
+
+/* Asegurar que los contenedores del modal tengan flexbox */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideDown { from { transform: translateY(-20px) scale(0.98); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }

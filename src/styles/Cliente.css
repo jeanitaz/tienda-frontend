@@ -1,0 +1,543 @@
+.epic-theme {
+  background-color: #121212;
+  color: #f5f5f5;
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.cliente-layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* =========================================
+   SIDEBAR OSCURO (ESTILO LAUNCHER)
+   ========================================= */
+.cliente-sidebar {
+  width: 250px;
+  background-color: #121212; /* Mismo color que el fondo general para fusionarse */
+  border-right: 1px solid rgba(255, 255, 255, 0.05); /* Borde casi invisible */
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+.brand-epic {
+  padding: 0 10px;
+  margin-bottom: 2.5rem;
+}
+
+.brand-epic h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  background: linear-gradient(to right, #fff, #a3a3a3);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cliente-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex-grow: 1;
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+  color: #a3a3a3;
+  padding: 12px 15px;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-decoration: none;
+  font-family: inherit;
+}
+
+.nav-btn svg { opacity: 0.7; transition: opacity 0.2s; }
+.nav-btn:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+.nav-btn:hover svg { opacity: 1; }
+
+.nav-btn.active { 
+  background: rgba(255, 255, 255, 0.1); 
+  color: #fff; 
+  font-weight: 600; 
+}
+.nav-btn.active svg { opacity: 1; color: #fff; }
+
+.nav-divider {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.05);
+  margin: 1rem 10px;
+}
+
+.return-btn:hover { color: #ff5555; background: rgba(255, 85, 85, 0.1); }
+.return-btn:hover svg { color: #ff5555; }
+
+/* ZONA INFERIOR DEL SIDEBAR (Perfil y Billetera) */
+.sidebar-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.wallet-mini {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 12px 15px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.wallet-label { font-size: 0.8rem; color: #a3a3a3; }
+.wallet-amount { font-size: 0.95rem; font-weight: bold; color: #00d2ff; }
+
+.profile-zone-mini {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.profile-zone-mini:hover { background: rgba(255, 255, 255, 0.05); }
+
+.avatar-gamer-mini {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #2a2a2e;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.avatar-gamer-mini img { width: 100%; height: 100%; object-fit: cover; }
+
+.profile-info-mini { display: flex; flex-direction: column; }
+.gamer-username-mini { font-size: 0.9rem; font-weight: 600; color: #fff; }
+.role-tag-mini { font-size: 0.75rem; color: #05d581; display: flex; align-items: center; gap: 4px; }
+.role-tag-mini::before { content: ''; width: 6px; height: 6px; background: #05d581; border-radius: 50%; }
+
+/* MAIN CONTENT */
+.cliente-main {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 2rem 3rem;
+  background-color: #121212;
+}
+
+/* HEADER EPIC */
+.epic-header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.search-bar-epic {
+  display: flex;
+  align-items: center;
+  background: #202024;
+  border-radius: 50px;
+  padding: 10px 20px;
+  width: 300px;
+}
+
+.search-bar-epic input {
+  background: transparent;
+  border: none;
+  color: #fff;
+  outline: none;
+  margin-left: 10px;
+  width: 100%;
+}
+
+.header-links {
+  display: flex;
+  gap: 2rem;
+  font-size: 1rem;
+  color: #a3a3a3;
+}
+
+.header-links span { cursor: pointer; transition: color 0.2s; }
+.header-links span:hover { color: #fff; }
+.header-links span.active { color: #fff; font-weight: bold; }
+
+/* =========================================
+   SECCIÓN HERO (Destacado + Lista lateral) - ACTUALIZADO PARA SER GIGANTE
+   ========================================= */
+.epic-hero-section {
+  display: grid;
+  grid-template-columns: 3fr 1fr; /* Mantiene la proporción 3:1 entre imagen y lista */
+  gap: 1.5rem; /* Espaciado entre imagen y lista */
+  margin-bottom: 4rem; /* Espacio inferior con el resto del catálogo */
+  /* height: 400px; */ /* Antiguo valor fijo */
+  height: 75vh; /* NUEVO: Ocupa el 75% de la altura de la ventana visible del navegador */
+  min-height: 550px; /* NUEVO: Altura mínima para que no se vea muy pequeño en pantallas cortas */
+  max-height: 850px; /* NUEVO: Altura máxima para que no se vea exagerado en pantallas muy grandes */
+}
+
+/* HERO GAME (Izquierda) */
+.hero-main-game {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #1e1e1e;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: 100%; /* Crece con la sección hero */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5); /* Sombra para dar profundidad */
+}
+.hero-main-game:hover { 
+  transform: translateY(-5px); /* Pequeño salto hacia arriba al pasar el ratón */
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6); 
+}
+
+.hero-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Mantiene la proporción de la imagen cubriendo todo el espacio */
+  position: absolute;
+  top: 0; left: 0;
+  z-index: 1;
+}
+
+.hero-gradient {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 70%; /* NUEVO: Aumentado el gradiente para mejor legibilidad del texto grande */
+  background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 40%, rgba(0,0,0,0) 100%);
+  z-index: 2;
+}
+
+.hero-content {
+  position: absolute;
+  bottom: 3rem; /* NUEVO: Subido ligeramente para centrar mejor el texto en la imagen grande */
+  left: 3rem; /* NUEVO: Subido ligeramente para centrar mejor el texto en la imagen grande */
+  right: 3rem; /* NUEVO: Subido ligeramente para centrar mejor el texto en la imagen grande */
+  z-index: 3;
+}
+
+.hero-category { 
+  font-size: 0.9rem; /* NUEVO: Agrandado */
+  font-weight: bold; 
+  letter-spacing: 1.5px; /* NUEVO: Aumentado espaciado */
+  color: #fff; 
+  text-transform: uppercase; /* NUEVO: Todo mayúsculas */
+}
+.hero-title {
+  /* ... (Previous styles) ... */
+  font-size: 4rem; /* NUEVO: Agrandado significativamente */
+  margin: 0.8rem 0; /* NUEVO: Aumentado margen */
+  text-shadow: 0 4px 15px rgba(0,0,0,0.8); /* NUEVO: Sombra más fuerte para legibilidad */
+}
+.hero-desc {
+  /* ... (Previous styles) ... */
+  font-size: 1.3rem; /* NUEVO: Agrandado */
+  max-width: 800px; /* NUEVO: Agrandado ligeramente */
+  line-height: 1.6; /* NUEVO: Aumentado espaciado de línea */
+}
+.hero-actions { /* ... (Previous styles) ... */ }
+.hero-price { /* ... (Previous styles) ... */ font-size: 1.5rem; /* NUEVO: Agrandado */ padding: 10px 20px; /* NUEVO: Aumentado padding */ }
+
+/* LISTA LATERAL DERECHA - ACTUALIZADO */
+.hero-side-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; /* NUEVO: Aumentado espacio entre ítems */
+  overflow-y: auto; /* Mantiene scroll si hay muchos ítems */
+  height: 100%; /* Crece con la sección hero */
+}
+
+.side-list-item { 
+  /* ... (Previous styles) ... */ 
+  padding: 15px 20px; /* NUEVO: Aumentado padding */ 
+}
+
+.side-img-wrapper {
+  /* ... (Previous styles) ... */
+  width: 75px; /* NUEVO: Agrandado imagen mini */
+  height: 100px; /* NUEVO: Agrandado imagen mini (manteniendo proporción 3:4) */
+}
+.side-img-wrapper img { /* ... (Previous styles) ... */ }
+.placeholder-mini { /* ... (Previous styles) ... */ font-size: 1.8rem; /* NUEVO: Agrandado icono placeholder */ }
+
+.side-info h4 { /* ... (Previous styles) ... */ font-size: 1.1rem; /* NUEVO: Agrandado */ }
+.side-info span { /* ... (Previous styles) ... */ font-size: 1rem; /* NUEVO: Agrandado */ }
+
+/* LISTA LATERAL (Derecha) */
+.hero-side-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow-y: auto;
+}
+
+.side-list-item {
+  display: flex;
+  gap: 1rem;
+  padding: 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+  align-items: center;
+}
+
+.side-list-item:hover { background: #2a2a2e; }
+
+.side-img-wrapper {
+  width: 60px;
+  height: 80px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #1e1e1e;
+  flex-shrink: 0;
+}
+.side-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+.placeholder-mini { display: flex; align-items: center; justify-content: center; height: 100%; font-size: 1.5rem; opacity: 0.3; }
+
+.side-info h4 { margin: 0 0 5px 0; font-size: 0.95rem; font-weight: normal; color: #e5e5e5; }
+.side-info span { font-weight: bold; font-size: 0.9rem; }
+
+/* SECCIÓN DESCUBRE (Grid) */
+.section-divider h3 {
+  font-size: 1.2rem;
+  font-weight: normal;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.section-divider h3:hover { color: #fff; }
+
+.store-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.game-card-epic {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.game-card-epic:hover { transform: scale(1.03); }
+
+.game-image-placeholder {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: #1e1e1e;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.game-cover-epic { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s; }
+.game-card-epic:hover .game-cover-epic { opacity: 0.8; }
+
+.game-info-epic { display: flex; flex-direction: column; gap: 5px; }
+.game-category-epic { font-size: 0.7rem; color: #a3a3a3; letter-spacing: 0.5px; }
+.game-title-epic { margin: 0; font-size: 1rem; font-weight: normal; color: #e5e5e5; }
+.game-price-epic { font-weight: bold; margin-top: 5px; }
+
+/* =========================================
+   DISEÑO DE BIBLIOTECA DEL JUGADOR
+   ========================================= */
+
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 2rem;
+}
+
+.library-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.library-image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3/4; /* Proporción de póster de juego */
+  background: #1e1e1e;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.library-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.library-placeholder-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 4rem;
+  opacity: 0.2;
+}
+
+/* Efecto Hover sobre la carátula */
+.library-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  backdrop-filter: blur(2px);
+}
+
+.library-card:hover .library-overlay {
+  opacity: 1;
+}
+
+.library-card:hover .library-cover {
+  transform: scale(1.05);
+}
+
+.btn-play-epic {
+  background: #fff;
+  color: #000;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+}
+
+.library-card:hover .btn-play-epic {
+  transform: translateY(0);
+}
+
+.btn-play-epic:hover {
+  background: #e5e5e5;
+  box-shadow: 0 0 15px rgba(255,255,255,0.5);
+}
+
+.library-info {
+  padding: 0 5px;
+}
+
+.library-game-title {
+  margin: 0 0 5px 0;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: normal;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.library-date {
+  font-size: 0.8rem;
+  color: #8b949e;
+}
+
+.empty-state-epic {
+  text-align: center;
+  padding: 5rem 2rem;
+  color: #8b949e;
+  background: #18181c;
+  border-radius: 16px;
+  border: 1px dashed #2a2a2e;
+}
+
+/* =========================================
+   ANIMACIONES HERO SECTION
+   ========================================= */
+
+/* Animación de entrada suave (Fade e inflo) para la imagen principal */
+@keyframes fadeInHero {
+  0% { opacity: 0; transform: scale(1.02); filter: blur(5px); }
+  100% { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+
+.fade-in-anim {
+  animation: fadeInHero 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Modificamos el ítem de la lista lateral */
+.side-list-item {
+  display: flex;
+  gap: 1rem;
+  padding: 10px 15px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.side-list-item:hover { 
+  background: rgba(255, 255, 255, 0.05); 
+}
+
+.side-list-item.active {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* BARRA DE CARGA EPIC GAMES (El fondo que avanza) */
+@keyframes progressAnim {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+.side-list-item.active::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05); /* Relleno blanco sutil */
+  z-index: 0;
+  animation: progressAnim 5s linear forwards; /* 5 segundos, igual que React */
+}
+
+/* Aseguramos que el contenido quede por encima de la barra animada */
+.side-img-wrapper, .side-info {
+  position: relative;
+  z-index: 1;
+}
+
+/* Transición suave para el título en la lista activa */
+.side-info h4 {
+  transition: color 0.3s ease;
+}
+.side-list-item.active .side-info h4 {
+  color: #fff;
+  font-weight: bold;
+}

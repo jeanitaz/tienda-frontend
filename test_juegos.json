@@ -1,0 +1,47 @@
+{
+    "value":  [
+                  {
+                      "id_videojuego":  1,
+                      "titulo":  "Cyberpunk 2077",
+                      "categoria":  "RPG",
+                      "precio":  "59.99",
+                      "stock":  15
+                  },
+                  {
+                      "id_videojuego":  2,
+                      "titulo":  "EA Sports FC 24",
+                      "categoria":  "Deportes",
+                      "precio":  "69.99",
+                      "stock":  0
+                  },
+                  {
+                      "id_videojuego":  3,
+                      "titulo":  "DOOM Eternal",
+                      "categoria":  "Aventura",
+                      "precio":  "39.99",
+                      "stock":  8
+                  },
+                  {
+                      "id_videojuego":  4,
+                      "titulo":  "Hollow Knight",
+                      "categoria":  "Aventura",
+                      "precio":  "14.99",
+                      "stock":  100
+                  },
+                  {
+                      "id_videojuego":  5,
+                      "titulo":  "The Witcher 3",
+                      "categoria":  "RPG",
+                      "precio":  "29.99",
+                      "stock":  50
+                  },
+                  {
+                      "id_videojuego":  6,
+                      "titulo":  "Call of Duty: Black Ops 7",
+                      "categoria":  "RPG",
+                      "precio":  "70.00",
+                      "stock":  100
+                  }
+              ],
+    "Count":  6
+}

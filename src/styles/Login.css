@@ -1,0 +1,460 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap');
+
+.split-layout-wrapper {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  background-color: #0b0e14; /* Fondo oscuro base */
+}
+
+/* =========================================
+   LADO IZQUIERDO: FONDOS DINÁMICOS POR ROL
+   ========================================= */
+.split-left-banner {
+  flex: 1;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem;
+  overflow: hidden;
+  /* Transición suave al cambiar de fondo */
+  transition: background-image 0.5s ease-in-out; 
+}
+
+/* 1. Fondo para VENDEDOR (GIF de GitHub) */
+.split-left-banner.theme-Vendedor {
+  background-image: 
+    linear-gradient(rgba(11, 14, 20, 0.6), rgba(11, 14, 20, 0.8)), 
+    url('https://github.blog/wp-content/uploads/2021/11/ezgif-3-5a2ece833fc4-1.gif?resize=1200%2C508');
+}
+
+/* 2. Fondo para SOPORTE TÉCNICO */
+.split-left-banner.theme-Soporte {
+  background-image: 
+    linear-gradient(rgba(11, 14, 20, 0.6), rgba(11, 14, 20, 0.8)), 
+    url('https://cdn.dribbble.com/userupload/42346351/file/original-3861e12764d32a1a5ad6e907674fe7a2.gif'); /* Servidores / Tech */
+}
+
+/* 3. Fondo para CLIENTE */
+.split-left-banner.theme-Cliente {
+  background-image: 
+    linear-gradient(rgba(11, 14, 20, 0.6), rgba(11, 14, 20, 0.8)), 
+    url('https://mir-s3-cdn-cf.behance.net/project_modules/hd/6ef0dc37778381.574c659c1db21.gif'); /* Gaming setup */
+}
+
+.banner-content {
+  position: relative;
+  z-index: 10;
+  max-width: 500px;
+}
+
+.system-badge.dark-teal {
+  display: inline-block;
+  color: #00f3ff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  border: 1px solid rgba(0, 243, 255, 0.3);
+  padding: 8px 16px;
+  border-radius: 4px;
+  margin-bottom: 2rem;
+  background: rgba(0, 243, 255, 0.05);
+  backdrop-filter: blur(5px);
+}
+
+.banner-title.white {
+  font-size: 5rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #ffffff;
+  margin: 0 0 1.5rem 0;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+}
+
+.banner-text.dark-charcoal {
+  color: #c9d1d9;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 3rem;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+}
+
+.banner-decoration {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dec-line.teal-gradient { 
+  width: 60px; height: 2px; 
+  background: linear-gradient(90deg, #bc13fe, #00f3ff); 
+  box-shadow: 0 0 10px #bc13fe;
+}
+.dec-dot.teal { 
+  width: 8px; height: 8px; 
+  background: #00f3ff; 
+  border-radius: 50%; 
+  box-shadow: 0 0 10px #00f3ff;
+}
+
+/* =========================================
+   LADO DERECHO: FORMULARIO MINIMALISTA PRESERVADO
+   ========================================= */
+.split-right-form.preserved-panel {
+  width: 500px; /* Ancho fijo para el formulario */
+  background-color: #0b0e14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  box-shadow: -20px 0 50px rgba(0,0,0,0.5); /* Sombra hacia la izquierda */
+  z-index: 10;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 380px;
+}
+
+.form-header { margin-bottom: 3rem; }
+
+.form-header h2.preserved-title {
+  color: #ffffff;
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0 0 0.5rem 0;
+}
+
+.form-header p.preserved-subtitle {
+  color: #8b949e;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.clean-input-group { margin-bottom: 1.8rem; }
+
+.clean-input-group label {
+  display: block;
+  color: #a3b1c6;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+/* Forzado con !important contra CSS global y clases preservadas */
+.clean-input.preserved-field {
+  width: 100% !important;
+  background-color: #151a28 !important;
+  border: 1px solid #2d3748 !important;
+  color: #ffffff !important;
+  padding: 16px !important;
+  border-radius: 8px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 1rem !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+  transition: all 0.2s ease !important;
+}
+
+.clean-input.preserved-field.masked {
+  -webkit-text-security: disc; /* Máscara de contraseña preservada */
+}
+
+.clean-input.preserved-field:focus, .clean-select.preserved-field:focus {
+  border-color: #00f3ff !important;
+  background-color: #1a2030 !important;
+  box-shadow: 0 0 0 3px rgba(0, 243, 255, 0.1) !important;
+}
+
+/* Custom Select preservado (Actualizado para ocupar el 100%) */
+.clean-select-wrapper.preserved-dropdown { 
+  position: relative; 
+  width: 100%;
+}
+
+.clean-select-wrapper.preserved-dropdown::after {
+  content: "▼";
+  position: absolute; right: 16px; top: 50%;
+  transform: translateY(-50%);
+  color: #a3b1c6; font-size: 0.7rem; pointer-events: none;
+}
+
+.clean-select.preserved-field { 
+  appearance: none !important; 
+  cursor: pointer !important; 
+  width: 100% !important;
+  background-color: #151a28 !important;
+  border: 1px solid #2d3748 !important;
+  color: #ffffff !important;
+  padding: 16px !important;
+  padding-right: 40px !important; /* Espacio extra a la derecha para la flecha */
+  border-radius: 8px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 1rem !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Botón sólido preservado */
+.solid-btn-submit.preserved-btn {
+  width: 100%;
+  background: #00f3ff;
+  color: #000000;
+  border: none;
+  padding: 16px;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: all 0.2s ease;
+}
+
+.solid-btn-submit.preserved-btn:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 243, 255, 0.2);
+}
+
+.form-footer { margin-top: 2.5rem; text-align: center; }
+
+.text-link.preserved-link {
+  color: #a3b1c6;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.text-link.preserved-link:hover { color: #00f3ff; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .split-layout-wrapper { flex-direction: column; }
+  .split-left-banner { display: none; }
+  .split-right-form { width: 100%; padding: 2rem; box-shadow: none; }
+}
+
+
+/* =========================================
+   REDISEÑO PREMIUM: MODAL STYLE VIDEOJUEGOS
+   ========================================= */
+
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  /* Fondo más oscuro para mayor contraste */
+  background: rgba(3, 5, 8, 0.85); 
+  /* Desenfoque de cristal fuerte */
+  backdrop-filter: blur(15px); 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-content {
+  /* Fondo estilo cristal con un toque de color base */
+  background: rgba(11, 14, 20, 0.6); 
+  /* Borde fino estilo neon */
+  border: 1px solid rgba(0, 243, 255, 0.3); 
+  border-radius: 16px;
+  width: 100%;
+  max-width: 550px;
+  padding: 3rem;
+  /* Glow suave en todo el modal */
+  box-shadow: 0 0 30px rgba(0, 243, 255, 0.15); 
+  position: relative;
+  animation: modalSlideIn 0.4s ease-out forwards;
+  overflow-y: auto; /* Para pantallas pequeñas */
+  max-height: 90vh;
+}
+
+/* Títulos y Subtítulos Premium */
+.modal-content h2.preserved-title {
+  color: #ffffff;
+  font-size: 2.2rem !important;
+  font-weight: 900 !important;
+  margin: 0 0 0.5rem 0;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  /* Un toque de glow en el texto */
+  text-shadow: 0 0 10px rgba(0, 243, 255, 0.5); 
+}
+
+.modal-content p.preserved-subtitle {
+  color: #c9d1d9;
+  font-size: 0.95rem;
+  margin: 0 0 2.5rem 0;
+  font-weight: 400;
+}
+
+/* Botón de cerrar estilizado */
+.close-modal-btn {
+  position: absolute;
+  top: 20px; right: 25px;
+  background: transparent;
+  border: none;
+  color: rgba(163, 177, 198, 0.5);
+  font-size: 2.5rem;
+  cursor: pointer;
+  line-height: 1;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.close-modal-btn:hover {
+  color: #ff4a4a;
+  transform: rotate(90deg) scale(1.1);
+}
+
+/* =========================================
+   INPUTS ESTILO "GLASSMORPHISM"
+   ========================================= */
+
+/* Campos obligatorios: asterisco */
+.modal-content .clean-input-group label::after {
+  content: " *";
+  color: #ff4a4a;
+}
+
+.modal-content .clean-input.preserved-field {
+  width: 100% !important;
+  /* Fondo transparente con ligero tinte */
+  background-color: rgba(21, 26, 40, 0.3) !important; 
+  /* Borde sutil */
+  border: 1px solid rgba(45, 55, 72, 0.5) !important; 
+  color: #ffffff !important;
+  padding: 16px !important;
+  border-radius: 10px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 1rem !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+  transition: all 0.3s ease !important;
+}
+
+/* Efecto focus con neon */
+.modal-content .clean-input.preserved-field:focus {
+  border-color: #00f3ff !important;
+  background-color: rgba(21, 26, 40, 0.6) !important;
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.2) !important;
+}
+
+/* Estilo para los mensajes de error */
+.modal-error-message {
+  background-color: rgba(255, 74, 74, 0.1);
+  color: #ff4a4a;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 74, 74, 0.3);
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* =========================================
+   ÁREA DE FOTO DE PERFIL ESTILIZADA
+   ========================================= */
+
+.profile-pic-upload-area {
+  border: 2px dashed rgba(45, 55, 72, 0.8);
+  border-radius: 10px;
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: rgba(21, 26, 40, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-pic-upload-area:hover {
+  border-color: #00f3ff;
+  background-color: rgba(0, 243, 255, 0.05);
+}
+
+.upload-icon {
+  font-size: 2rem;
+  color: #a3b1c6;
+  transition: color 0.3s;
+}
+
+.profile-pic-upload-area:hover .upload-icon {
+  color: #00f3ff;
+}
+
+.upload-text {
+  color: #a3b1c6;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.file-name-preview {
+  color: #00f3ff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+/* Ocultamos el input de archivo real */
+.clean-input.preserved-field.file-input {
+  display: none !important;
+}
+
+/* =========================================
+   BOTÓN CON GRADIENTE PREMIUM
+   ========================================= */
+
+.modal-content .solid-btn-submit.preserved-btn {
+  width: 100%;
+  /* Gradiente Cyan a Púrpura */
+  background: linear-gradient(135deg, #00f3ff 0%, #bc13fe 100%) !important;
+  color: #000000 !important;
+  border: none;
+  padding: 18px !important;
+  font-size: 1.1rem !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-radius: 12px !important;
+  cursor: pointer;
+  margin-top: 2rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(188, 19, 254, 0.3); /* Sombra púrpura */
+}
+
+.modal-content .solid-btn-submit.preserved-btn:hover {
+  background: linear-gradient(135deg, #ffffff 0%, #bc13fe 100%) !important;
+  color: #000 !important;
+  transform: translateY(-3px);
+  /* Sombra de glow cyan */
+  box-shadow: 0 10px 25px rgba(0, 243, 255, 0.4); 
+}
+
+/* Animaciones */
+@keyframes modalSlideIn {
+  from { opacity: 0; transform: scale(0.9) translateY(-30px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .modal-content { padding: 2rem; }
+  .modal-content h2.preserved-title { font-size: 1.8rem !important; }
+  .modal-content form > div[style*="display: flex"] { flex-direction: column; gap: 1rem; }
+}
