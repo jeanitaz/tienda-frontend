@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../styles/Admin.css';
 
@@ -6,9 +6,47 @@ const Admin = () => {
   const [activeTab, setActiveTab] = useState('dashboard');
   const navigate = useNavigate();
 
+  // ESTADO PARA LOS DATOS REALES
+  const [stats, setStats] = useState({
+    ingresosTotales: 0,
+    totalUsuarios: 0,
+    totalJuegos: 0,
+    ultimasVentas: [] as any[]
+  });
+
+  const URL_API = 'http://localhost:3001/api';
+
+  useEffect(() => {
+    const cargarDatosDashboard = async () => {
+      try {
+        const response = await fetch(`${URL_API}/estadisticas`);
+        if (response.ok) {
+          const data = await response.json();
+          setStats(data);
+        }
+      } catch (error) {
+        console.error("Error al cargar el dashboard:", error);
+      }
+    };
+
+    cargarDatosDashboard();
+  }, []);
+
   const handleLogout = () => {
-    // Aquí podrías limpiar tokens de sesión
+    localStorage.removeItem('userRole');
+    localStorage.removeItem('userId');
+    localStorage.removeItem('userName');
     navigate('/');
+  };
+
+  // Función para formatear la fecha de las ventas
+  const formatearFecha = (fechaString: string) => {
+    if (!fechaString) return 'Desconocida';
+    const fecha = new Date(fechaString);
+    return fecha.toLocaleString('es-ES', { 
+      day: '2-digit', month: 'short', 
+      hour: '2-digit', minute: '2-digit' 
+    });
   };
 
   return (
@@ -46,12 +84,6 @@ const Admin = () => {
           >
             Historial de Usuarios
           </button>
-          <button 
-            className={`nav-item ${activeTab === 'ventas' ? 'active' : ''}`}
-            onClick={() => setActiveTab('ventas')}
-          >
-            Reporte de Ventas
-          </button>
         </nav>
 
         <div className="sidebar-footer">
@@ -78,24 +110,24 @@ const Admin = () => {
         {/* Tarjetas de Estadísticas */}
         <section className="stats-grid">
           <div className="stat-card">
-            <h3>Ventas del Mes</h3>
-            <p className="stat-value">$12,450</p>
-            <span className="stat-trend positive">↑ +15% vs mes anterior</span>
+            <h3>Ventas Totales</h3>
+            <p className="stat-value">${Number(stats.ingresosTotales).toLocaleString('en-US', { minimumFractionDigits: 2 })}</p>
+            <span className="stat-trend positive">↑ En tiempo real</span>
           </div>
           <div className="stat-card">
             <h3>Juegos en Catálogo</h3>
-            <p className="stat-value">342</p>
-            <span className="stat-trend">12 añadidos esta semana</span>
+            <p className="stat-value">{stats.totalJuegos}</p>
+            <span className="stat-trend">Títulos disponibles</span>
           </div>
           <div className="stat-card">
-            <h3>Usuarios Activos</h3>
-            <p className="stat-value">1,204</p>
-            <span className="stat-trend positive">↑ +52 nuevos</span>
+            <h3>Clientes Registrados</h3>
+            <p className="stat-value">{stats.totalUsuarios}</p>
+            <span className="stat-trend positive">↑ Usuarios Activos</span>
           </div>
           <div className="stat-card">
             <h3>Tickets de Soporte</h3>
-            <p className="stat-value warning">8</p>
-            <span className="stat-trend warning">Requieren atención</span>
+            <p className="stat-value warning">0</p>
+            <span className="stat-trend warning">Módulo en desarrollo</span>
           </div>
         </section>
 
@@ -111,7 +143,7 @@ const Admin = () => {
               <thead>
                 <tr>
                   <th>ID Pedido</th>
-                  <th>Cliente</th>
+                  <th>Cliente (Email)</th>
                   <th>Juego</th>
                   <th>Fecha</th>
                   <th>Estado</th>
@@ -119,30 +151,24 @@ const Admin = () => {
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>#ORD-001</td>
-                  <td>carlos.gamer@correo.com</td>
-                  <td>Cyberpunk 2077</td>
-                  <td>Hoy, 14:30</td>
-                  <td><span className="status completed">Completado</span></td>
-                  <td>$59.99</td>
-                </tr>
-                <tr>
-                  <td>#ORD-002</td>
-                  <td>ana.smith@correo.com</td>
-                  <td>Elden Ring</td>
-                  <td>Hoy, 11:15</td>
-                  <td><span className="status completed">Completado</span></td>
-                  <td>$59.99</td>
-                </tr>
-                <tr>
-                  <td>#ORD-003</td>
-                  <td>luis.perez@correo.com</td>
-                  <td>Stardew Valley</td>
-                  <td>Ayer, 18:45</td>
-                  <td><span className="status pending">Pendiente</span></td>
-                  <td>$14.99</td>
-                </tr>
+                {stats.ultimasVentas && stats.ultimasVentas.length > 0 ? (
+                  stats.ultimasVentas.map((venta) => (
+                    <tr key={venta.id_compra}>
+                      <td>#ORD-{venta.id_compra.toString().padStart(3, '0')}</td>
+                      <td>{venta.cliente}</td>
+                      <td>{venta.juego}</td>
+                      <td>{formatearFecha(venta.fecha_compra)}</td>
+                      <td><span className="status completed">Completado</span></td>
+                      <td>${venta.total}</td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan={6} style={{ textAlign: 'center', padding: '2rem', color: '#8b949e' }}>
+                      Aún no hay ventas registradas en el sistema.
+                    </td>
+                  </tr>
+                )}
               </tbody>
             </table>
           </div>

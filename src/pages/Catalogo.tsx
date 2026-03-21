@@ -26,7 +26,7 @@ const Catalogo = () => {
   const categorias = ['Todos', ...new Set(juegos.map(j => j.categoria))];
 
   return (
-    <div className="catalogo-light-container">
+    <div className="catalogo-dark-container">
       <div className="blob blob-1"></div>
       <div className="blob blob-2"></div>
       

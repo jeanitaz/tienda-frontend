@@ -12,7 +12,7 @@ const CreacionUsuarios = () => {
     const navigate = useNavigate();
     const [formData, setFormData] = useState<any>({
         nombre: '',
-        apellidos: '', // Añadido para consistencia con backend
+        apellidos: '', 
         correo: '',
         password: '',
         rol: 'Vendedor',
@@ -212,7 +212,7 @@ const CreacionUsuarios = () => {
                         </div>
 
                         <div className="cr-form-actions">
-                            <Link to="/usuarios" className="cr-btn-cancel">
+                            <Link to="/admin" className="cr-btn-cancel">
                                 Cancelar
                             </Link>
                             <button 

@@ -5,17 +5,13 @@ import '../styles/Usuarios.css';
 const Usuarios = () => {
     const navigate = useNavigate();
     const [busqueda, setBusqueda] = useState('');
-    const [usuarios, setUsuarios] = useState<any[]>([]); // Array para datos reales
+    const [usuarios, setUsuarios] = useState<any[]>([]);
     const URL_API = 'http://localhost:3001/api';
 
-    // 1. CARGAR DATOS REALES DE MYSQL
     const cargarUsuarios = async () => {
         try {
             const response = await fetch(`${URL_API}/usuarios`);
             const data = await response.json();
-            
-            // Adaptamos los nombres de las columnas que vienen de MySQL
-            // (id_usuario, nombre_usuario, email, rol, etc.)
             setUsuarios(data);
         } catch (error) {
             console.error("Error al cargar usuarios:", error);
@@ -39,22 +35,19 @@ const Usuarios = () => {
     
     const cerrarModal = () => setModal({ abierto: false, tipo: '', usuarioId: null, inputMotivo: '', paso: 'confirmacion' });
 
-    // 2. CONECTAR EL BOTÓN CONFIRMAR CON LA BASE DE DATOS
     const confirmarAccionModal = async () => {
         if (modal.tipo === 'banear' && modal.usuarioId) {
             try {
-                // Hacemos la petición a MySQL para suspenderlo
                 const response = await fetch(`${URL_API}/usuarios/suspender/${modal.usuarioId}`, {
                     method: 'PUT'
                 });
 
                 if (response.ok) {
-                    // Animación de éxito
                     setModal({ ...modal, paso: 'exito' });
                     
                     setTimeout(() => {
                         cerrarModal(); 
-                        cargarUsuarios(); // Recargamos para que desaparezca de la vista (o cambie estado)
+                        cargarUsuarios();
                     }, 2000);
                 } else {
                     alert("Error en el servidor al intentar banear.");
@@ -69,13 +62,12 @@ const Usuarios = () => {
             if (!modal.inputMotivo.trim()) return;
             
             try {
-                // Usamos la ruta de avisos que creaste en el backend
                 const response = await fetch(`${URL_API}/usuarios/avisar/${modal.usuarioId}`, {
                     method: 'PUT'
                 });
 
                 if(response.ok){
-                    cargarUsuarios(); // Actualizar el contador de avisos en la tabla
+                    cargarUsuarios();
                     cerrarModal();
                 }
             } catch (error) {
@@ -84,11 +76,15 @@ const Usuarios = () => {
         }
     };
 
-    // 3. ACTUALIZAR FILTRO CON NOMBRES REALES DE BD
-    const usuariosFiltrados = usuarios.filter(user => 
-        (user.nombre_usuario && user.nombre_usuario.toLowerCase().includes(busqueda.toLowerCase())) || 
-        (user.email && user.email.toLowerCase().includes(busqueda.toLowerCase()))
-    );
+    const usuariosFiltrados = usuarios.filter(user => {
+        const esCliente = user.rol && user.rol.toLowerCase() === 'cliente';
+        
+        const coincideBusqueda = 
+            (user.nombre_usuario && user.nombre_usuario.toLowerCase().includes(busqueda.toLowerCase())) || 
+            (user.email && user.email.toLowerCase().includes(busqueda.toLowerCase()));
+            
+        return esCliente && coincideBusqueda;
+    });
 
     return (
         <div className="sys-container">
@@ -105,7 +101,7 @@ const Usuarios = () => {
             <header className="sys-header">
                 <div className="sys-header-text">
                     <h1 className="sys-title">Gestión de Cuentas</h1>
-                    <p className="sys-subtitle">Panel de control de usuarios, advertencias y suspensiones del sistema.</p>
+                    <p className="sys-subtitle">Panel de control de clientes, advertencias y suspensiones del sistema.</p>
                 </div>
                 <div className="sys-search-box">
                     <svg className="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -114,7 +110,7 @@ const Usuarios = () => {
                     </svg>
                     <input 
                         type="text" 
-                        placeholder="Buscar por nombre o correo..." 
+                        placeholder="Buscar cliente por nombre o correo..." 
                         className="sys-input-search"
                         value={busqueda}
                         onChange={(e) => setBusqueda(e.target.value)}
@@ -127,8 +123,7 @@ const Usuarios = () => {
                     <table className="sys-table">
                         <thead>
                             <tr>
-                                <th>Usuario</th>
-                                <th>Rol / ID</th>
+                                <th>Cliente</th>
                                 <th>Estado</th>
                                 <th className="text-center">Avisos</th>
                                 <th className="text-right">Acciones</th>
@@ -149,10 +144,6 @@ const Usuarios = () => {
                                                 </div>
                                             </div>
                                         </td>
-                                        <td className="sys-date">
-                                            {usuario.rol} <br/> 
-                                            <small style={{color:'#666'}}>ID: {usuario.id_usuario}</small>
-                                        </td>
                                         <td>
                                             <div className={`sys-badge badge-activo`}>
                                                 <span className="badge-dot"></span>
@@ -171,22 +162,19 @@ const Usuarios = () => {
                                                 Advertir
                                             </button>
                                             
-                                            {/* Protección para no banear administradores */}
-                                            {usuario.rol !== 'admin_master' && (
-                                                <button 
-                                                    onClick={() => abrirModalBanear(usuario.id_usuario)} 
-                                                    className="btn-action btn-ban"
-                                                >
-                                                    Banear
-                                                </button>
-                                            )}
+                                            <button 
+                                                onClick={() => abrirModalBanear(usuario.id_usuario)} 
+                                                className="btn-action btn-ban"
+                                            >
+                                                Banear
+                                            </button>
                                         </td>
                                     </tr>
                                 ))
                             ) : (
                                 <tr>
                                     <td colSpan={5} className="sys-empty">
-                                        No se encontraron resultados para "{busqueda}"
+                                        No se encontraron clientes para "{busqueda}"
                                     </td>
                                 </tr>
                             )}
@@ -216,7 +204,7 @@ const Usuarios = () => {
                                 
                                 <div className="sys-modal-body">
                                     {modal.tipo === 'banear' ? (
-                                        <p className="sys-modal-text">¿Estás seguro de que deseas ejecutar el proceso <b>sp_suspender_usuario</b>? Esta acción quedará registrada en el sistema y el usuario no podrá acceder.</p>
+                                        <p className="sys-modal-text">¿Estás seguro de que deseas ejecutar el proceso <b>sp_suspender_usuario</b>? Esta acción quedará registrada en el sistema y el cliente no podrá acceder.</p>
                                     ) : (
                                         <div className="sys-input-group">
                                             <label>Detalle el motivo del aviso técnico:</label>

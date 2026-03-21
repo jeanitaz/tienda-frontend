@@ -283,6 +283,82 @@ app.get('/api/promociones/historial', async (req, res) => {
 });
 
 // ==========================================
+// MÓDULO: ESTADÍSTICAS REALES (ADMIN)
+// ==========================================
+app.get('/api/estadisticas', async (req, res) => {
+    try {
+        // 1. Total de ingresos y total de juegos vendidos
+        const [[totales]] = await pool.query(`
+            SELECT 
+                SUM(v.precio) as ingresosTotales, 
+                COUNT(c.id_compra) as juegosVendidos 
+            FROM Compras c
+            JOIN Videojuegos v ON c.id_videojuego = v.id_videojuego
+        `);
+
+        // 2. Contar clientes registrados (Rol = 4 que es Cliente en tu registro)
+        const [[usuarios]] = await pool.query(`
+            SELECT COUNT(*) as totalUsuarios FROM Usuarios WHERE id_rol = 4
+        `);
+
+        // 3. Ventas agrupadas por Categoría (Para las barras verticales)
+        const [categorias] = await pool.query(`
+            SELECT cat.nombre as categoria, COUNT(c.id_compra) as ventas
+            FROM Compras c
+            JOIN Videojuegos v ON c.id_videojuego = v.id_videojuego
+            JOIN Categorias cat ON v.id_categoria = cat.id_categoria
+            GROUP BY cat.nombre
+            ORDER BY ventas DESC
+            LIMIT 5
+        `);
+
+        // 4. Top 5 Juegos más vendidos (Para las barras horizontales)
+        const [top] = await pool.query(`
+            SELECT v.titulo as nombre, COUNT(c.id_compra) as ventas
+            FROM Compras c
+            JOIN Videojuegos v ON c.id_videojuego = v.id_videojuego
+            GROUP BY v.titulo
+            ORDER BY ventas DESC
+            LIMIT 5
+        `);
+
+        // 5. NUEVO: Total de Juegos en el Catálogo
+        const [[juegos]] = await pool.query(`
+            SELECT COUNT(*) as totalJuegos FROM Videojuegos
+        `);
+
+        // 6. NUEVO: Últimas 5 ventas para la tabla del Dashboard
+        const [ultimasVentas] = await pool.query(`
+            SELECT 
+                c.id_compra, 
+                u.email as cliente, 
+                v.titulo as juego, 
+                c.fecha_compra, 
+                v.precio as total
+            FROM Compras c
+            JOIN Usuarios u ON c.id_usuario = u.id_usuario
+            JOIN Videojuegos v ON c.id_videojuego = v.id_videojuego
+            ORDER BY c.fecha_compra DESC
+            LIMIT 5
+        `);
+
+        // Enviamos todo empaquetado a React
+        res.json({
+            ingresosTotales: totales.ingresosTotales || 0,
+            juegosVendidos: totales.juegosVendidos || 0,
+            totalUsuarios: usuarios.totalUsuarios || 0,
+            ventasPorCategoria: categorias,
+            topProductos: top,
+            totalJuegos: juegos.totalJuegos || 0,
+            ultimasVentas: ultimasVentas
+        });
+    } catch (error) {
+        console.error("Error en módulo estadísticas:", error.message);
+        res.status(500).json({ error: error.message });
+    }
+});
+
+// ==========================================
 // MÓDULO: HISTORIAL / AUDITORÍA
 // ==========================================
 app.get('/api/historial', async (req, res) => {

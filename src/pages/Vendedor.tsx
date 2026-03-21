@@ -381,7 +381,7 @@ const Vendedor = () => {
                 ¡Actualización Exitosa!
               </h3>
               <p style={{ color: '#a3b1c6', margin: 0, fontSize: '0.95rem' }}>
-                El catálogo y el inventario han sido sincronizados correctamente en la Base de Datos.
+               Juego actualizado correctamente.
               </p>
             </div>
           </div>

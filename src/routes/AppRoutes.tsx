@@ -29,7 +29,7 @@ const AppRoutes = () => {
                 </ProtectedRoute>
             } />
             <Route path="/usuarios" element={
-                <ProtectedRoute allowedRoles={['Administrador']}>
+                <ProtectedRoute allowedRoles={['Soporte', 'Administrador']}>
                     <Usuarios />
                 </ProtectedRoute>
             } />
@@ -44,7 +44,7 @@ const AppRoutes = () => {
                 </ProtectedRoute>
             } />
             <Route path="/historial" element={
-                <ProtectedRoute allowedRoles={['Administrador']}>
+                <ProtectedRoute allowedRoles={['Soporte', 'Administrador']}>
                     <HistorialUsu />
                 </ProtectedRoute>
             } />
