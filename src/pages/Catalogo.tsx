@@ -5,6 +5,9 @@ import '../styles/Catalogo.css';
 const Catalogo = () => {
   const [juegos, setJuegos] = useState<any[]>([]);
   const [categoriaFiltro, setCategoriaFiltro] = useState('Todos');
+  
+  // NUEVO: Estado para controlar el modal
+  const [juegoSeleccionado, setJuegoSeleccionado] = useState<any | null>(null);
 
   useEffect(() => {
     const obtenerJuegos = async () => {
@@ -55,11 +58,15 @@ const Catalogo = () => {
 
       <main className="cards-layout">
         {juegosFiltrados.map((juego) => (
-          <div key={juego.id_videojuego} className="soft-card">
+          // NUEVO: Al hacer clic en la tarjeta, abrimos el modal
+          <div 
+            key={juego.id_videojuego} 
+            className="soft-card" 
+            onClick={() => setJuegoSeleccionado(juego)}
+            style={{ cursor: 'pointer' }}
+          >
             
-            {/* CORRECCIÓN: Aquí agregamos la imagen real */}
             <div className="card-image">
-               <span className="category-label">{juego.categoria}</span>
                {juego.url_imagen && juego.url_imagen !== '' ? (
                  <img src={juego.url_imagen} alt={juego.titulo} className="game-cover" />
                ) : (
@@ -86,13 +93,64 @@ const Catalogo = () => {
                 </div>
               </div>
               
-              <button className="cta-button" disabled={juego.stock <= 0}>
+              {/* Le ponemos e.stopPropagation() para que al dar clic al botón no se abra el modal también */}
+              <button 
+                className="cta-button" 
+                disabled={juego.stock <= 0}
+                onClick={(e) => {
+                  e.stopPropagation(); 
+                  alert("Agregado al carrito: " + juego.titulo);
+                }}
+              >
                 {juego.stock > 0 ? 'Añadir al carrito' : 'No disponible'}
               </button>
             </div>
           </div>
         ))}
       </main>
+
+      {/* ==========================================
+          NUEVO: MODAL DE DESCRIPCIÓN DEL JUEGO
+          ========================================== */}
+      {juegoSeleccionado && (
+        <div className="cat-modal-overlay" onClick={() => setJuegoSeleccionado(null)}>
+          <div className="cat-modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="cat-close-btn" onClick={() => setJuegoSeleccionado(null)}>×</button>
+            
+            <div className="cat-modal-grid">
+              <div className="cat-modal-img-box">
+                {juegoSeleccionado.url_imagen ? (
+                  <img src={juegoSeleccionado.url_imagen} alt={juegoSeleccionado.titulo} />
+                ) : (
+                  <div className="image-placeholder" style={{ height: '100%', borderRadius: '12px' }}>🎮</div>
+                )}
+              </div>
+              
+              <div className="cat-modal-info">
+                <h2>{juegoSeleccionado.titulo}</h2>
+                
+                <div className="cat-modal-price">
+                  <span className="price-symbol" style={{ fontSize: '1.5rem' }}>$</span>
+                  <span className="price-value" style={{ fontSize: '2rem' }}>{juegoSeleccionado.precio}</span>
+                </div>
+                
+                <div className="cat-modal-desc">
+                  <h4>Acerca de este juego:</h4>
+                  <p>
+                    {juegoSeleccionado.descripcion || 
+                    `Sumérgete en una increíble aventura de ${juegoSeleccionado.categoria}. Disfruta de horas de entretenimiento, gráficos impresionantes y una jugabilidad diseñada para llevarte al límite. ¿Estás listo para el desafío?`}
+                  </p>
+                </div>
+
+                <div className="cat-modal-stock">
+                  Stock disponible: <strong style={{ color: juegoSeleccionado.stock > 0 ? '#05d581' : '#ff4a4a' }}>{juegoSeleccionado.stock} unidades</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 };

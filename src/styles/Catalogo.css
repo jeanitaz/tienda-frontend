@@ -262,3 +262,136 @@
 .back-link:hover .back-icon {
   transform: translateX(-4px);
 }
+
+/* =========================================
+   ESTILOS PARA EL MODAL DE DETALLES DE JUEGO
+   ========================================= */
+.cat-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+.cat-modal-content {
+    background: #0f0f13;
+    border: 1px solid #21262d;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 800px;
+    position: relative;
+    padding: 2rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 243, 255, 0.15);
+    animation: scaleUp 0.3s ease;
+}
+
+.cat-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: #8b949e;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: color 0.2s;
+    z-index: 10;
+}
+
+.cat-close-btn:hover {
+    color: #ff4a4a;
+}
+
+.cat-modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.cat-modal-img-box {
+    border-radius: 12px;
+    overflow: hidden;
+    height: 100%;
+    min-height: 300px;
+    border: 1px solid #21262d;
+}
+
+.cat-modal-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cat-modal-info {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.cat-modal-info h2 {
+    color: #fff;
+    font-size: 2.2rem;
+    margin: 0 0 10px 0;
+    line-height: 1.1;
+}
+
+.cat-modal-price {
+    margin-bottom: 20px;
+}
+
+.cat-modal-desc {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.cat-modal-desc h4 {
+    color: #00f3ff;
+    margin: 0 0 10px 0;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cat-modal-desc p {
+    color: #a1a1aa;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.cat-modal-stock {
+    color: #8b949e;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Responsividad para pantallas pequeñas */
+@media (max-width: 768px) {
+    .cat-modal-grid {
+        grid-template-columns: 1fr;
+    }
+    .cat-modal-img-box {
+        min-height: 200px;
+        max-height: 250px;
+    }
+} 
